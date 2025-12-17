@@ -1,7 +1,7 @@
 
 import { ServerNode } from '@matter/node';
 // @ts-ignore
-import { OnOffLightDevice } from '@matter/node/devices/on-off-light.js';
+import { OnOffLightDevice } from '@matter/node/devices/on-off-light';
 import { TasmotaManager, TasmotaDevice } from './tasmota.js';
 import { TasmotaMqttClient } from './mqtt.js';
 
