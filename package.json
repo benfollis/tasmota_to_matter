@@ -1,0 +1,32 @@
+{
+    "name": "tasmota-matter-bridge",
+    "version": "1.0.0",
+    "description": "Matter Bridge for Tasmota Devices",
+    "type": "module",
+    "main": "dist/main.js",
+    "scripts": {
+        "start": "tsx src/main.ts",
+        "build": "tsc",
+        "serve": "node dist/main.js",
+        "clean": "rm -rf dist node_modules"
+    },
+    "keywords": [
+        "matter",
+        "tasmota",
+        "mqtt",
+        "bridge",
+        "home-automation"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@matter/node": "^0.12.6",
+        "dotenv": "^16.3.1",
+        "mqtt": "^5.3.3"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.5",
+        "tsx": "^4.7.0",
+        "typescript": "^5.3.3"
+    }
+}
