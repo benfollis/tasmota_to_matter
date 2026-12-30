@@ -16,11 +16,7 @@ A Node.js bridge that exposes Tasmota devices (via MQTT) to the Matter ecosystem
 
 1.  **Clone/Download** the repository.
 2.  **Setup Node.js**:
-    This project includes an `.nvmrc` file. If you use [nvm](https://github.com/nvm-sh/nvm):
-    ```bash
-    nvm use
-    ```
-    Otherwise, ensure you are running Node.js v18+.
+    Install Node.js v18 or newer directly using your operating system's package manager or installer. You do not need NVM or a Node version manager.
 
 3.  **Install Dependencies**:
     ```bash

@@ -1,7 +1,6 @@
 
-import { ServerNode } from '@matter/node';
-// @ts-ignore
-import { OnOffLightDevice } from '@matter/node/devices/on-off-light';
+import { Endpoint, ServerNode } from '@matter/node';
+import { OnOffLightDevice, OnOffLightRequirements } from '@matter/node/devices/on-off-light';
 import { TasmotaManager, TasmotaDevice } from './tasmota.js';
 import { TasmotaMqttClient } from './mqtt.js';
 
@@ -34,7 +33,9 @@ export class TasmotaBridge {
         const manager = new TasmotaManager(mqttClient);
 
         manager.on('device', (device: TasmotaDevice) => {
-            this.addDeviceToBridge(device);
+            this.addDeviceToBridge(device).catch(err => {
+                console.error(`Failed to add device ${device.config.id}:`, err);
+            });
         });
 
         await this.server.start();
@@ -46,23 +47,24 @@ export class TasmotaBridge {
 
         console.log(`Adding device to bridge: ${tasmotaDevice.config.friendlyName}`);
 
-        // Create an OnOff Light endpoint (maps well to standard Tasmota switches)
-        const endpoint = new OnOffLightDevice({
-            id: tasmotaDevice.config.id,
-            name: tasmotaDevice.config.friendlyName,
-        });
-
-        // Add command handler
-        endpoint.addCommandHandler('on', async () => {
-            tasmotaDevice.setPower(true);
-        });
-
-        endpoint.addCommandHandler('off', async () => {
-            tasmotaDevice.setPower(false);
-        });
-
-        // TODO: Handle state updates from Tasmota to Matter (requires setting attribute on endpoint)
-
-        await this.server.add(endpoint);
+        await this.server.add(createTasmotaEndpoint(tasmotaDevice));
     }
+}
+
+export function createTasmotaEndpoint(device: TasmotaDevice) {
+    class TasmotaOnOffServer extends OnOffLightRequirements.OnOffServer {
+        override async on() {
+            await super.on();
+            device.setPower(true);
+        }
+
+        override async off() {
+            await super.off();
+            device.setPower(false);
+        }
+    }
+
+    return new Endpoint(OnOffLightDevice.with(TasmotaOnOffServer), {
+        id: device.config.id,
+    });
 }

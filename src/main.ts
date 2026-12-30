@@ -1,3 +1,4 @@
+import '@matter/nodejs';
 import '@matter/node/load';
 import '@matter/node';
 import { TasmotaBridge } from './bridge.js';
